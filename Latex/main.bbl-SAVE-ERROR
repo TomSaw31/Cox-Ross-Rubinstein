@@ -329,25 +329,6 @@
       \verb https://en.wikipedia.org/wiki/Portfolio_(finance)
       \endverb
     \endentry
-    \entry{SelfFinancingPortfolio}{online}{}{}
-      \list{organization}{1}{%
-        {Wikipedia}%
-      }
-      \field{sortinit}{2}
-      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
-      \field{labeltitlesource}{title}
-      \field{title}{Self-financing portfolio}
-      \field{urlday}{13}
-      \field{urlmonth}{2}
-      \field{urlyear}{2026}
-      \field{urldateera}{ce}
-      \verb{urlraw}
-      \verb https://en.wikipedia.org/wiki/Self-financing_portfolio
-      \endverb
-      \verb{url}
-      \verb https://en.wikipedia.org/wiki/Self-financing_portfolio
-      \endverb
-    \endentry
     \entry{Arbitrageurs}{online}{}{}
       \list{organization}{1}{%
         {Quora}%
@@ -585,8 +566,8 @@
       \list{organization}{1}{%
         {LPTMC}%
       }
-      \field{sortinit}{3}
-      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labeltitlesource}{title}
       \field{title}{Du mouvement brownien à la modélisation financière TD n°4}
       \field{urlday}{22}

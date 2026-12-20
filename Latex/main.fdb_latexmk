@@ -1,12 +1,21 @@
 # Fdb version 4
+<<<<<<< Updated upstream
 ["biber main"] 1794009760.27041 "main.bcf" "main.bbl" "main" 1794013838.7947 0
   "main.bcf" 0 -1 0 ""
+=======
+["biber main"] 0 "main.bcf" "main.bbl" "main" 1794008648.66698 -1
+  "main.bcf" 1794008648 109761 658fc68c20137b54fc84cdc2b5a2e656 "pdflatex"
+>>>>>>> Stashed changes
   "references.bib" 1789840783 6995 2c6e6214d2be8d84d7dbd88d608a9f6c ""
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
+<<<<<<< Updated upstream
 ["pdflatex"] 1794013836.38068 "c:/Users/PC/Documents/Cox-Ross-Rubinstein/Latex/main.tex" "main.pdf" "main" 1794013838.79559 2
+=======
+["pdflatex"] 1794008646.21423 "c:/Users/PC/Documents/Cox-Ross-Rubinstein/Latex/main.tex" "main.pdf" "main" 1794008648.66775 0
+>>>>>>> Stashed changes
   "C:/Users/PC/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1789255038 81086 6fddea6b023469843de28035c851ec71 ""
   "C:/Users/PC/AppData/Local/MiKTeX/fonts/tfm/public/rsfs/rsfs10.tfm" 1788652586 688 37338d6ab346c2f1466b29e195316aa4 ""
   "C:/Users/PC/AppData/Local/MiKTeX/fonts/tfm/public/rsfs/rsfs5.tfm" 1788652588 684 3a51bd4fd9600428d5264cf25f04bb9a ""
@@ -312,6 +321,7 @@
   "Images/brownien1D.png" 1791063647 107287 ffd817a77c9494bbaadc8a12fec7ebd8 ""
   "Images/brownien2D.png" 1791060282 68232 ad047f304f39594887b1bb7c5fe92d7c ""
   "annexe.tex" 1777047829 5057 7da8957b6cd5c7a163350e3ce1f56bfe ""
+<<<<<<< Updated upstream
   "c:/Users/PC/Documents/Cox-Ross-Rubinstein/Latex/main.tex" 1794009757 2587 a6c22521a24127071757e30e99b4e626 ""
   "main.aux" 1794013838 4831 5134d51ae28921bd88f2b00f3b150e5b "pdflatex"
   "main.bbl" 0 -1 0 "biber main"
@@ -327,6 +337,23 @@
   "part6.tex" 1794009656 586 22cdcdef315db3137475d3dc150cc4c4 ""
   "part7.tex" 1794009656 113 78d4db56160780930d3e411334455dff ""
   "part8.tex" 1794009745 26 d3f173db575f9fe632ebb2206631671a ""
+=======
+  "c:/Users/PC/Documents/Cox-Ross-Rubinstein/Latex/main.tex" 1794000949 2587 a6c22521a24127071757e30e99b4e626 ""
+  "main.aux" 1794008648 7817 ebe5b6cc20fb1bf488a0ee02bda1540d "pdflatex"
+  "main.bbl" 1794007486 21303 2dd1eeca2766d8d7f25b4df75f43b5de "biber main"
+  "main.out" 1794008648 4004 235000cc729b29b85c303c23df490b66 "pdflatex"
+  "main.run.xml" 1794008648 2305 52095dfad395b381e9a32937e764a41c "pdflatex"
+  "main.tex" 1794000949 2587 a6c22521a24127071757e30e99b4e626 ""
+  "main.toc" 1794008648 2041 b6d96f3a2a2ebcc747b3acf7556fba2c "pdflatex"
+  "part1.tex" 1789681607 13905 6f3f6c8b3fbdcf68a66d0aabcf61527e ""
+  "part2.tex" 1794004731 13041 aba5e2ff4aba07883ef300ecf42b760b ""
+  "part3.tex" 1794008408 15435 692abadac4278c78747b3e4e0e967492 ""
+  "part4.tex" 1791724676 437 0d91961283f3d900a7143bad6a810529 ""
+  "part5.tex" 1794008643 10327 35c9e7ddb7bb24036896bc919fb76c17 ""
+  "part6.tex" 1791149193 586 22cdcdef315db3137475d3dc150cc4c4 ""
+  "part7.tex" 1791149214 113 78d4db56160780930d3e411334455dff ""
+  "part8.tex" 1791149228 26 d3f173db575f9fe632ebb2206631671a ""
+>>>>>>> Stashed changes
   (generated)
   "main.aux"
   "main.log"

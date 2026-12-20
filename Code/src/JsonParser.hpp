@@ -1,4 +1,8 @@
 #pragma once
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
 #include <map>
 #include <memory>
 #include <string>

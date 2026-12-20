@@ -18,7 +18,7 @@ The filtration $(\mathcal{F}_t)_{t \in I}$ is an increasing set of sub-$\sigma$-
     \forall (t_0,t_1) \in I \times I, \qquad t_0 \le t_1 \implies \mathcal{F}_{t_0} \subseteq \mathcal{F}_{t_1} \subseteq \mathcal{F}
 \end{align*}
 \cite{Filtration}
-We then defin the \textbf{filtered probability space} $(\Omega, \mathcal{F}, (\mathcal{F}_t)_{t \in I}, \mathbb{P})$
+We then define the \textbf{filtered probability space} $(\Omega, \mathcal{F}, (\mathcal{F}_t)_{t \in I}, \mathbb{P})$
 
 \bigskip
 
@@ -30,14 +30,15 @@ We can now define the random variables used to model the financial processes of 
 
 Consider the following random variables :
 \begin{align*}
-    \text{Asset quantity : } \quad \alpha_t& : \Omega \to \mathbb{R} \\
+    \text{Quantity of risky assets : } \quad \alpha_t& : \Omega \to \mathbb{R} \\
     \text{Risky asset : } \quad S_t& : \Omega \to \mathbb{R}^+ \\
-    \text{Risk-free asset : } \quad B_t& : \Omega \to \mathbb{R}^+, t \mapsto (1+r)^t
+    \text{Quantity of risk-free assets : } \quad \beta_t& : \Omega \to \mathbb{R} \\
+    \text{Risk-free asset : } \quad B_t& : \Omega \to \mathbb{R}^+
 \end{align*}
 with $r>-1$ the risk-free rate.
-We assume that the random variables $\alpha_t$, $S_t$ and $B_t$ are $\mathcal{F}_t$-measurable for all $t \in I$.
+We assume that the random variables $\alpha_t$, $\beta_t$, $S_t$ and $B_t$ are $\mathcal{F}_t$-measurable for all $t \in I$.
 
-\remark For each $t \in I$, the random variable $B_t$ is constant on $\Omega$ ($\forall \omega \in \Omega, B_t(\omega)=(1+r)^t$).
+\remark For each $t \in I$, the random variable $\beta_t$ is constant on $\Omega$ ($\forall \omega \in \Omega, \beta_t(\omega)=(1+r)^t$).
 Therefore, it is a deterministic random variable.
 $S_t$ represents financial market uncertainty, $\alpha_t$ is a strategy adapted to the filtration (and thus adapted to the information known at time $t$), and $B_t$ represents the deterministic evolution of a risk-free investment.
 
@@ -58,26 +59,17 @@ Thus, the value of the risk-free account is given by $\beta_t B_t$.
 
 A \textbf{discrete portfolio $\Pi_t$} at time $t$ is defined by the value : 
 \begin{align*}
-    \Pi_t = \alpha_tS_t+\beta_tB_t 
+    \Pi_t = \alpha_tS_t+\beta_tB_t
 \end{align*}
+With $S_t = \sum\limits^n_{k=0}S^{(k)}_t$ (resp. $B_t = \sum\limits^m_{k=0}B^{(k)}_t$), the sum of $n$ risky assets (resp. $m$ risk-free assets.) \\
 Therefore, the stochastic process $\Pi_t$ is composed of two parts : $\alpha_tS_t$ representing the risky component of the portfolio,
 and $\beta_tB_t$ representing the risk-free component of the account. \cite{Portfolio}
-
-Although the model evolves in discrete time, each transition from $t$ to $t+1$ contains two phases : 
-\begin{itemize}
-    \item Price Update : Asset prices change from $(S_t,B_t)$ to $(S_{t+1},B_{t+1})$. 
-    The value of the portfolio held from period $t$, prior to any updates, becomes $\alpha_tS_{t+1}+\beta_tB_{t+1}$.
-    \item Portfolio update : The investor updates their holdings from $(\alpha_t,\beta_t)$ to $(\alpha_{t+1}, \beta_{t+1})$ at the newly observed prices $(S_{t+1},B_{t+1})$.
-    The value of the new portfolio is $\alpha_{t+1}S_{t+1} + \beta_{t+1}B_{t+1}$.
-\end{itemize}
 
 \bigskip
 
 \begin{definitionbox}[frametitle = {Self-financing property}]
-    A discrete portfolio is said to be \textbf{self-financing} if
-    \begin{align*}
-        \forall t \in I,  \quad \Pi_{t+1} = \alpha_t S_{t+1} + \beta_tB_{t+1} = \alpha_{t+1}S_{t+1} + \beta_{t+1}B_{t+1} 
-    \end{align*}\cite{SelfFinancingPortfolio}
+    A discrete portfolio $(\Pi_t)_t$ is said to be \textbf{self-financing} if
+    $$\Pi_{t+1} - \Pi_t = \alpha_t(S_{t+1}-S_t) + \beta_t(B_{t+1}-B_t)$$
 \end{definitionbox}
 
 \bigskip
@@ -90,20 +82,19 @@ In the following, we will assume that all portfolios are self-financing.
 \begin{definitionbox}[frametitle = {No-Arbitrage Principle}]
     The No-Arbitrage principle means that there is no strategy $\Theta$ ensuring a self-financing portfolio with zero initial value and positive final value almost surely.
     \begin{center}
-         $\nexists \Theta, \Pi_0=0, \; \mathbb{P}(\Pi_T\geq0)=1, \; \mathbb{P}(\Pi_T > 0) > 0$
+         $\nexists \Theta, \Pi_0=0, \; \mathbb{P}(\Pi_T\ge0) = 1$
     \end{center}
 \end{definitionbox}
 \bigskip
 
-
-
-\pagebreak
 
 \remark The No-arbitrage principle forbid the theoretical existence of a risk-free asset requiring no initial investment.
 Consequently, any potential gain requires an initial outlay or entails risk.
 Without this condition, every investors would exploit arbitrage opportunities, causing markets to collapse.
 This property is a necessary condition to ensure market consistency.
 In practice, very minor arbitrage opportunities appear during market fluctuations and are exploited by arbitrageurs. \cite{Arbitrageurs}
+
+\pagebreak
 
 \subsection{Replication strategy}
 \bigskip
@@ -189,25 +180,26 @@ This justifies the use of binomial models, whichis the easiest complete model, a
     \begin{itemize}
         \item $\forall t \in I, M_t$ is $\mathcal{F}_t$-measurable
         \item $\forall t \in I, M_t$ is integrable 
-        \item $\forall s \le t$, $M_{s} = \mathbb{E}(M_{t} | \mathcal{F}_{s})$ a.s.
+        \item $\forall t$, $M_{t} = \mathbb{E}(M_{t+1} | \mathcal{F}_{t})$ a.s.
     \end{itemize}
 \end{definitionbox}
 
+By induction, we can directly deduce that  $\forall s \le t$, $M_{s} = \mathbb{E}(M_{t} | \mathcal{F}_{s})$ a.s if $M$ is a $\mathcal{F}$-martingale.
 \bigskip
 
 Thus, the concept of martingale is useful to represent a financial market.
-Intuitively, the future expectation of a martingale, taking the past into account, is equal to the current value $(\mathbb{E}(M_{t+1}|\mathcal{F}_t) = M_t)$.
+Intuitively, the future expectation of a martingale, taking the past into account, is equal to the current value.
  
 Consider a discret market with a risk asset $S_t$ and a risk-free asset $B_t$.
 The \textbf{discounted cash flow} of the risky asset is defined as : 
-$$\tilde{S}_t \coloneq \frac{S_t}{B_t}$$
+$$F_t \coloneq \frac{S_t}{B_t}$$
 \cite{IntroductionALevaluationDoptions}
 
 We obviously see that the price is expressed in terms of $B_t$, which thus becomes the numeraire.
 According to the first fundamental theorem of asset pricing, if the market is \textbf{arbritrage-free}, there exists at least one measure $\mathbb{Q}$ equivalent to $\mathbb{P}$ such that : 
 
 \begin{align*}
-    \tilde{S}_t = \mathbb{E}_{\mathbb{Q}}\big[\tilde{S}_{t+1} \mid \mathcal{F}_t]
+    F_t = \mathbb{E}_{\mathbb{Q}}\big[F_{t+1} \mid \mathcal{F}_t]
 \end{align*}
 In other words, under $\mathbb{Q}$, the discounted price becomes an $\mathcal{F}$-martingale.
 
@@ -222,17 +214,17 @@ $$
 
 We search the risk-neutral probability $q$ such that the discounted cash flow is a martingale under $\mathbb{Q}$:
 
-$$\tilde{S}_0 = \frac{1}{1+r}\mathbb{E_Q}[S_1|\mathcal{F}_0] = \frac{120q + 90(1-p)}{1+r_f}$$
+$$F_0 = \frac{1}{1+r_f}\mathbb{E_Q}[S_1|\mathcal{F}_0] = \frac{120q + 90(1-p)}{1+r_f}$$
 
 The solution $q$ corresponds to the \textbf{risk-neutral probability} of an asset price increase.
-Under this probability, the discounted cash flow $\tilde{S}_t$ is a martingale and is used to value all derivative products.
+Under this probability, the discounted cash flow $F_t$ is a martingale and is used to value all derivative products.
 
   
 Let $\Pi_T$ be the \textbf{payoff} of an asset at maturity $T$. 
 If the market is \textbf{arbitrage-free}, the first fundamental theorem guarantees the existence of a risk-neutral measure $\mathbb{Q}$.
 
 The initial price $\Pi_0$ of the asset is defined as the discounted expectation of its payoff under the measure $\mathbb{Q}$:
-$$\Pi_0 = \mathbb{E}_{\mathbb{Q}}\Big[\frac{\Pi_T}{B_T}\Big] = \frac{\mathbb{E}_{\mathbb{Q}}[\Pi_T]}{B_T} = \frac{\mathbb{E}_{\mathbb{Q}}[\Pi_T]}{(1+r)^T}$$
+$$\Pi_0 = \mathbb{E}_{\mathbb{Q}}\Big[\frac{\Pi_T}{B_T}\Big] = \frac{\mathbb{E}_{\mathbb{Q}}[\Pi_T]}{B_T} = \frac{\mathbb{E}_{\mathbb{Q}}[\Pi_T]}{(1+r_f)^T}$$
 This equality holds because $B$ is deterministic.
 
 Example:
