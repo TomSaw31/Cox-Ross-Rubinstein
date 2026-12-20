@@ -43,7 +43,7 @@ The algorithm therefore breaks down into two distinc phases :
 \pagebreak
 
 \subsection{Forward Phase}
-Let us represent the price evolution of an underlying asset with an initial price $S_0$, which has a probability $p$ of increasing by $u$ and a probability $1-p$ of decreasing by $d$ in each period:
+Let's represent the price evolution of an underlying asset with an initial price $S_0$, which has a probability $p$ of increasing by $u$ and a probability $1-p$ of decreasing by $d$ in each period:
 \def\mallevel{2}
 \def\ratiox{3.5} 
 \def\ratioy{2.0} 
@@ -97,15 +97,13 @@ If we denote $|w|_u = k$ as the number of up moves and $|w|_d = n-k$ as the numb
 $$S_n = S_0 \cdot \prod_{i=1}^{n} w_i = S_0 \cdot \prod_{i=1}^{n} w_{\sigma(i)} = S_0 u^k d^{n-k}$$
 
 This highlights the advantage of discretization. Indeed, for a non-recombining binary tree, the $N=10$ stage would be represented by $2^{10}=1024$ leaves (terminal nodes), 
-whereas for a recombining tree, the number of leaves is $N+1$. In short, tree recombination transforms the exponential growth in the number of leaves into linear growth.
+whereas for a recombining tree, the number of leaves is $N+1$. Therefore, tree recombination transforms the exponential growth in the number of leaves into linear growth.
 
 The concept behind the Cox-Ross-Rubinstein model (and the Black-Scholes model) is to use portfolio replication to mimic the evolution of a derivative product. 
 Since we have assumed the absence of arbitrage opportunities (AOA), the market is complete, and thus any payoff can be replicated, as previously discussed.
-Let us model the evolution of a portfolio to establish relationships between the model's various coefficients.
-By convention, we will use the \textit{Continuous Compounding Formula} for the discount factor : $e^{-r \Delta t}$ with $\Delta t \coloneq \frac{T}{N}$.
-We could also use the discret compounding one $\dfrac{1}{1+r}$ but it is less precise and it will be easier to prove the convergence to the Black-Scholes model using the continuous one.
-Let $\Pi=\Delta S+\beta B$, where $B$ earns the risk-free rate $r$. We define the risk-free factor $R \coloneqq 1+r$.
-Let $u$ and $d$ be the model's evolution factors, and $p$ the probability of an upward movement.
+Let's model the evolution of a portfolio to establish relationships between the model's various coefficients.
+By convention, we will use the \textit{Continuous Compounding Formula} for the discount factor : $e^{r \Delta t}$ instead of the \textit{discrete one} with $({1+r})$, with $\Delta t \coloneq \frac{T}{N}$.
+We define the risk-free factor $R \coloneq e^{r\Delta t}$.
 We consider a call option $C$ whose price can rise ($C_u$) or fall ($C_d$), and we construct our model to replicate this call.
 
 \tikzset{
@@ -116,47 +114,32 @@ We consider a call option $C$ whose price can rise ($C_u$) or fall ($C_d$), and 
 
 \begin{center}
 \begin{tikzpicture}
-    \node[malnode] (init) at (0,0) {$\Delta S + \beta B$};
-    \node[malnode] (up) at (3, 1.5) {$\Delta uS + \beta Be^{r \Delta t}$};
-    \node[malnode] (down) at (3, -1.5) {$\Delta dS + \beta Be^{r \Delta t}$};
+    \node[malnode] (init) at (0,0) {$\Pi = \alpha S + \beta B$};
+    \node[malnode] (up) at (4, 1) {$u\alpha S + \beta BR$};
+    \node[malnode] (down) at (4, -1) {$d\alpha S + \beta BR$};
     \draw[->] (init) -- (up) node[prob, above] {$p$};
     \draw[->] (init) -- (down) node[prob, below] {$1-p$};
 \end{tikzpicture}
 \end{center}
 
-Thus, since the portfolio replicates $C$, we obtain:
-\begin{align*}
-    \left\{
-    \begin{array}{cl}
-        \Delta uS + \beta Be^{r \Delta t} &= C_u \\
-        \Delta dS + \beta Be^{r \Delta t} &= C_d
-    \end{array}
-    \right.
-\end{align*}
-Thus,
-\begin{align*}
-    \left\{ \begin{array}{cl}
-    &\Delta uS + \beta Be^{r \Delta t}=C_u \\
-    &\Delta dS + \beta Be^{r \Delta t}=C_d \\
-    \end{array} \right. \iff  
-    \left\{ \begin{array}{cl}
-    -\Delta udS - d\beta Be^{r \Delta t}&=-dC_u \\
-    \Delta udS + u\beta Be^{r \Delta t}&=uC_d \\
-    \end{array} \right. \\
-    \implies \beta e^{r \Delta t}B(u-d)=uC_d-dC_u
-    \implies \beta B=\frac{uC_d-dC_u}{e^{r \Delta t}(u-d)}
-\end{align*}
-With substitution,
-\begin{align*}
-    C = \Delta S + \beta B &= \frac{C_u - C_d}{S(u-d)}S + \frac{uC_d - dC_u}{e^{r \Delta t}(u-d)} \\
-    &= \frac{e^{r \Delta t}(C_u - C_d) + uC_d - dC_u}{e^{r \Delta t}(u-d)} \\ 
-    &= e^{-r \Delta t}\bigg(\frac{e^{r \Delta t}-d}{u-d}C_u + \frac{u-e^{r \Delta t}}{u-d}C_d\bigg) \\
-    &= e^{-r \Delta t}(pC_u + (1-p)C_d), \text{ avec } p=\frac{e^{r \Delta t}-d}{u-d} \text{ et } 1-p = \frac{u-e^{r \Delta t}}{u-d} \\
-\end{align*}
-\cite{IntroductionALevaluationDoptions}
-\remark Indeed, $1 = p + (1 - p) = \dfrac{e^{r \Delta t}-d+u-e^{r \Delta t}}{u-d} = 1$. We also necessarily have $d<e^{r \Delta t}<u$
 
+Let $M = \begin{bmatrix} uS & BR \\ dS & BR \end{bmatrix}$,
+$X = \begin{bmatrix} \alpha \\ \beta \end{bmatrix}$ and 
+$Y = \begin{bmatrix} C_u \\ C_d \end{bmatrix}$
 
+Then $det(M) = SBR(u-d)$, thus we can use the Cramer method to find $\alpha$ and $\beta$ :
+\begin{align*}
+    \alpha &= \frac{1}{det(M)} \begin{vmatrix} C_u & BR \\ C_d & BR \end{vmatrix} = \frac{C_u - C_d}{S(u-d)} \\
+    \beta &= \frac{1}{det(M)} \begin{vmatrix} uS & C_u \\ dS & C_d \end{vmatrix} = \frac{uC_d - dC_u}{BR(u-d)}
+\end{align*}
+
+The price $C$ of the option is given by :
+\begin{align*}
+    C &= \alpha S + \beta B = \frac{C_u - C_d}{u - d} + \frac{uC_d - dC_u}{R(u-d)} = \frac{1}{R}\left(\frac{R-d}{u-d}C_u + \frac{u-R}{u-d}C_d\right) \\
+    &= \frac{1}{R}\left(pC_u + (1-pC_d)\right), \text{with } p = \frac{R-d}{u-d} \text{ and } (1-p) = \frac{u-R}{u-d}
+\end{align*}
+
+\remark We necessarily have $d<e^{r \Delta t}<u$
 Indeed,
 \begin{description}
     \item[If $e^{r \Delta t} \leq d < u$:] One borrows at the risk-free rate
@@ -171,16 +154,19 @@ Indeed,
 \end{itemize}
 \end{description}
 
-In all four cases, an arbitrage opportunity arises, contradicting the No-Arbitrage Assumption. Thus, the risk-free return lies strictly between the best and worst risky returns. \\
+In all four cases, an arbitrage opportunity arises, contradicting the No-Arbitrage Assumption. 
+Thus, the risk-free return lies strictly between the best and worst risky returns. \\
 The formula can be rewritten using the risk-neutral probability. \\
 
 \begin{definitionbox}[frametitle = {Risk-neutral valuation formula}]
     Let $u$ and $d$ be the evolution factors with $d < e^{r \Delta t} < u$, where $e^{r \Delta t}$ is the risk-free factor, and let $C_u$ and $C_d$ be the future option payoffs:
     \begin{align*}
         C_0&=\dfrac{1}{e^{r \Delta t}}(pC_u+(1-p)C_d), \text{ with } p=\dfrac{e^{r \Delta t}-d}{u-d} \text{ and } 1-p = \dfrac{u-e^{r \Delta t}}{u-d} \\
-        &=\frac{\mathbb{E}^{\mathbb{Q}}(C_1)}{e^{r \Delta t}}, \text{ with } \mathbb{Q} \text{ being the risk-neutral probability measure} \\
+        &=\frac{\mathbb{E}_{\mathbb{Q}}(C_1)}{e^{r \Delta t}}, \text{ with } \mathbb{Q} \text{ being the risk-neutral probability measure} \\
     \end{align*}
 \end{definitionbox}
+
+\newpage
 
 \subsection{Backward Phase}
 We can now apply the principle known as \textbf{backward induction}. 
@@ -190,12 +176,11 @@ Consequently, the tree must be built in its entirety before the backward inducti
 This principle is also highly useful for handling \textbf{American options} and for \textbf{delta hedging}.
 \vspace{0.25cm}
 
-Notons $C_{i,t}$ les noeuds dans un arbre binomial, où $i$ est l'indice du noeud représentant le nombre de montées et $t$ la couche de l'arbre représentant le temps. \\
-Considérons alors le morceau d'arbre suivant :
+Let $C_{i,t}$ denote the nodes in a binomial tree, where $i$ is the node index representing the number of upward movements, and $t$ is the tree layer representing discrete time. Now, let's consider the following segment of the tree:
 \tikzset{
    malnode/.style={draw=black, fill=white, minimum width=3.5em, circle, font=\small},
    prob/.style={midway, sloped, font=\large},
-   malarrow/.style={->, >=stealth, shorten >=2pt, shorten <=2pt}
+   malarrow/.style={->, >=stealth, shorten >=3pt, shorten <=3pt}
 }
 \begin{center}
 \begin{tikzpicture}
@@ -234,7 +219,7 @@ Considérons alors le morceau d'arbre suivant :
 \end{center}
 
 Using backward induction, the value of node $C_{0,1}$ can be expressed in terms of the values of $C_{0,2}$ and $C_{1,2}$. We thus obtain:
-$$C_{0,1} = e^{-r \Delta t}(pC_{1,2}+(1-p)C_{0,2})$$
+$C_{0,1} = e^{-r \Delta t}(pC_{1,2}+(1-p)C_{0,2})$. \\
 Thus, we can work backwards up the tree from the leaves to evaluate all preceding nodes:
 $$C_{i,t}=e^{-r \Delta t}(pC_{i+1,t+1}+(1-p)C_{i,t+1})$$
 where $i$ represents the position of the node among the nodes at depth $t$.
@@ -243,16 +228,15 @@ In this case, we have: $C_{i,N} = \max(S_{i,N}-K,0)$, where $S$ is the price of 
 
 \vspace{0.2cm}
 
-Let us apply the binomial model to an option in the following example:
+Let us apply the binomial model to an option in the following example (we will use $R\coloneq(1+r)$ to simplify):
 \vspace{0.1cm}
 
 \underline{Data}:
 \begin{itemize}
     \item Current price: $S_0 = 100$
-    \item Strike price: $K = \$100$
-    \item Up factor: $u = 1.1$
-    \item Down factor: $d = 0.9$
-    \item Risk-free rate: $r = 0.05$, so $R=1.05$
+    \item Strike price: $K = 100$
+    \item Factors: $(u,d) = (1.1,0.9)$
+    \item Risk-free rate: $r = 0.05 \implies R=1.05$
     \item Number of periods: $N=2$
 \end{itemize}
 
@@ -262,47 +246,26 @@ Let us apply the binomial model to an option in the following example:
 
 We calculate the possible paths
 \begin{description}
-    \item[Time t=1:] ~\
-    \begin{itemize}
-        \item $S_u = 100 \times 1.1 = 110$
-        \item $S_d = 100 \times 0.9 = 90$
-    \end{itemize}
-    \item[Time t=2:] ~\
-    \begin{itemize}
-        \item $S_{uu} = 110 \times 1.1 = 121$
-        \item $S_{ud} = 110 \times 0.9 = 99$
-        \item $S_{dd} = 90 \times 0.9 = 81$
-    \end{itemize}
+    \item[Time t=1:] $S_u = 100 \times 1.1 = 110, \quad S_d = 100 \times 0.9 = 90$
+    \item[Time t=2:] $S_{uu} = 110 \times 1.1 = 121, \quad S_{ud} = 110 \times 0.9 = 90 \times 1.1 = 99, \quad S_{dd} = 90 \times 0.9 = 81$
 \end{description}
 
 \vspace{0.1cm}
 
-\underline{Calculation of risk-neutral probabilities:}
-$$p = \frac{R - d}{u - d} = \frac{1.05 - 0.9}{1.1 - 0.9} = \frac{0.15}{0.20} = 0.75$$
+\underline{Calculation of risk-neutral probabilities:} $p = \dfrac{R - d}{u - d} = \dfrac{1.05 - 0.9}{1.1 - 0.9} = \dfrac{0.15}{0.20} = 0.75$ \\
 
 \vspace{0.1cm}
 
 \underline{Calculation of leaf values:} \\
 We calculate the call option payoff:
-\begin{itemize}
-    \item $C_{uu} = \max(121 - 100, 0) = 21$
-    \item $C_{ud} = \max(99 - 100, 0) = 0$
-    \item $C_{dd} = \max(81 - 100, 0) = 0$
-\end{itemize}
+$$C_{uu} = \max(121 - 100, 0) = 21, \quad C_{ud} = \max(99 - 100, 0) = 0, \quad C_{dd} = \max(81 - 100, 0) = 0$$
 
 \vspace{0.1cm}
 
 \underline{Backward induction phase:} \\
 \begin{description}
-    \item[Time t = 1:]
-        \begin{align*}
-            C_u &= \frac{1}{1.05} (0.75 \cdot 21 + 0.25 \cdot 0) = \frac{15.75}{1.05} = 15\\
-            C_d &= \frac{1}{1.05} (0.75 \cdot 0 + 0.25 \cdot 0) = 0
-        \end{align*}
-    \item[Time t = 0:]
-\begin{align*}
-C_0 = \frac{1}{1.05}(0.75 \cdot 15 + 0.25 \cdot 0) = \frac{11.25}{1.05} \approx 10.71
-\end{align*}
+    \item[Time t = 1:] $C_u = \dfrac{1}{1.05} (0.75 \cdot 21 + 0.25 \cdot 0) = \dfrac{15.75}{1.05} = 15, C_d = \dfrac{1}{1.05} (0.75 \cdot 0 + 0.25 \cdot 0) = 0$
+    \item[Time t = 0:] $C_0 = \dfrac{1}{1.05}(0.75 \cdot 15 + 0.25 \cdot 0) = \dfrac{11.25}{1.05} \approx 10.71$
 
 \end{description}
 For this option, the fair price to charge is $\$10.71$.

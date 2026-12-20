@@ -1,12 +1,12 @@
 # Fdb version 4
-["biber main"] 1791064322.22055 "main.bcf" "main.bbl" "main" 1791149217.59399 0
-  "main.bcf" 1791149217 109927 7a8ddd2be4cfaafcbf06159de369e637 "pdflatex"
+["biber main"] 1794009760.27041 "main.bcf" "main.bbl" "main" 1794013838.7947 0
+  "main.bcf" 0 -1 0 ""
   "references.bib" 1789840783 6995 2c6e6214d2be8d84d7dbd88d608a9f6c ""
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1791149215.10635 "c:/Users/PC/Documents/Cox-Ross-Rubinstein/Latex/main.tex" "main.pdf" "main" 1791149217.59514 0
+["pdflatex"] 1794013836.38068 "c:/Users/PC/Documents/Cox-Ross-Rubinstein/Latex/main.tex" "main.pdf" "main" 1794013838.79559 2
   "C:/Users/PC/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1789255038 81086 6fddea6b023469843de28035c851ec71 ""
   "C:/Users/PC/AppData/Local/MiKTeX/fonts/tfm/public/rsfs/rsfs10.tfm" 1788652586 688 37338d6ab346c2f1466b29e195316aa4 ""
   "C:/Users/PC/AppData/Local/MiKTeX/fonts/tfm/public/rsfs/rsfs5.tfm" 1788652588 684 3a51bd4fd9600428d5264cf25f04bb9a ""
@@ -312,27 +312,25 @@
   "Images/brownien1D.png" 1791063647 107287 ffd817a77c9494bbaadc8a12fec7ebd8 ""
   "Images/brownien2D.png" 1791060282 68232 ad047f304f39594887b1bb7c5fe92d7c ""
   "annexe.tex" 1777047829 5057 7da8957b6cd5c7a163350e3ce1f56bfe ""
-  "c:/Users/PC/Documents/Cox-Ross-Rubinstein/Latex/main.tex" 1791058748 2599 14591f50a8f90d187b1d700b03012730 ""
-  "main.aux" 1791149217 8096 7d7e860632760ce825ce118fb20a70e9 "pdflatex"
-  "main.bbl" 1791064323 21923 f22d28556d1b9b61a2ca4469b3a32ef6 "biber main"
-  "main.out" 1791149217 4004 235000cc729b29b85c303c23df490b66 "pdflatex"
-  "main.run.xml" 1791149217 2305 52095dfad395b381e9a32937e764a41c "pdflatex"
-  "main.tex" 1791058748 2599 14591f50a8f90d187b1d700b03012730 ""
-  "main.toc" 1791149217 2041 3df6060378b041cc31c5ce62ded9e538 "pdflatex"
+  "c:/Users/PC/Documents/Cox-Ross-Rubinstein/Latex/main.tex" 1794009757 2587 a6c22521a24127071757e30e99b4e626 ""
+  "main.aux" 1794013838 4831 5134d51ae28921bd88f2b00f3b150e5b "pdflatex"
+  "main.bbl" 0 -1 0 "biber main"
+  "main.out" 1794013838 3124 55437cb9aef8ab54905dff62a8189954 "pdflatex"
+  "main.run.xml" 1794013827 2305 52095dfad395b381e9a32937e764a41c ""
+  "main.tex" 1794009757 2587 a6c22521a24127071757e30e99b4e626 ""
+  "main.toc" 1794013837 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
   "part1.tex" 1789681607 13905 6f3f6c8b3fbdcf68a66d0aabcf61527e ""
-  "part2.tex" 1789940694 13464 aab6d620a275da5cd3338255da1ee2e1 ""
-  "partie3.tex" 1791065219 16438 579b378e7a6731e3da48f09bcfceb218 ""
-  "partie4.tex" 1791149131 286 73700c7f0c6f1739baa5f3f72e9d018b ""
-  "partie5.tex" 1791066884 10366 d3b1d69547caf269d16f97285bd5d627 ""
-  "partie6.tex" 1791149193 586 22cdcdef315db3137475d3dc150cc4c4 ""
-  "partie7.tex" 1791149214 113 78d4db56160780930d3e411334455dff ""
-  "partie8.tex" 1789940450 26 d3f173db575f9fe632ebb2206631671a ""
+  "part2.tex" 1794009718 13464 aab6d620a275da5cd3338255da1ee2e1 ""
+  "part3.tex" 1794009683 15435 692abadac4278c78747b3e4e0e967492 ""
+  "part4.tex" 1794013835 395 e2a7a6fc0dcf1fa6fd49c97201b40363 ""
+  "part5.tex" 1794009685 10327 35c9e7ddb7bb24036896bc919fb76c17 ""
+  "part6.tex" 1794009656 586 22cdcdef315db3137475d3dc150cc4c4 ""
+  "part7.tex" 1794009656 113 78d4db56160780930d3e411334455dff ""
+  "part8.tex" 1794009745 26 d3f173db575f9fe632ebb2206631671a ""
   (generated)
   "main.aux"
-  "main.bcf"
   "main.log"
   "main.out"
   "main.pdf"
-  "main.run.xml"
   "main.toc"
   (rewritten before read)

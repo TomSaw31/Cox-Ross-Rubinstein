@@ -109,14 +109,20 @@ void WindowCRR::drawUI() {
     ImGui::SameLine();
     ImGui::RadioButton("Put", &oType, 1);
     OptionType optionType = (oType == 1) ? PUT : CALL;
-    crr.setOType(optionType);
+    if (optionType != crr.getOType()) {
+        crr.setOType(optionType);
+        recompute = true;
+    }
 
     int eType = crr.getEType() == AMERICAN ? 1 : 0;
     ImGui::RadioButton("European", &eType, 0);
     ImGui::SameLine();
     ImGui::RadioButton("American", &eType, 1);
     ExerciseType exerciseType = (eType == 1) ? AMERICAN : EUROPEAN;
-    crr.setEType(exerciseType);
+    if (exerciseType != crr.getEType()) {
+        crr.setEType(exerciseType);
+        recompute = true;
+    }
 
     ImGui::SeparatorText("Settings");
 
@@ -124,51 +130,65 @@ void WindowCRR::drawUI() {
 
     double S = crr.getS0();
     ImGui::InputDouble("Spot Price (S)", &S, 1.0, 10.0, "%.5f");
-    crr.setS0(S);
+    if (S != crr.getS0()) {
+        crr.setS0(S);
+        recompute = true;
+    }
 
     double K = crr.getK();
     ImGui::InputDouble("Strike Price (K)", &K, 1.0, 10.0, "%.5f");
-    crr.setK(K);
-
+    if (K != crr.getK()) {
+        crr.setK(K);
+        recompute = true;
+    }
+    
     double T = crr.getT();
     ImGui::InputDouble("Expiration (T) (years)", &T, 0.25, 1.0, "%.5f");
-    T = T > 0 ? T : 0;
-    crr.setT(T);
+    if (T != crr.getT()) {
+        T = T > 0 ? T : 0;
+        crr.setT(T);
+        recompute = true;
+    }
 
     double r = crr.getR();
     ImGui::InputDouble("Risk-Free Rate (r)", &r, 0.01, 0.05, "%.5f");
-    crr.setR(r);
+    if(r != crr.getR()) {
+        crr.setR(r);
+        recompute = true;
+    }
     
     double sigma = crr.getSigma();
     ImGui::InputDouble("Volatility (s)", &sigma, 0.01, 0.05, "%.5f");
-    sigma = sigma < 0 ? 0 : sigma;
-    crr.setSigma(sigma);
+    if(sigma != crr.getSigma()) { 
+        sigma = sigma < 0 ? 0 : sigma;
+        crr.setSigma(sigma);
+        recompute = true;
+    }
 
     int N = crr.getN();
     ImGui::InputInt("Number of Steps (N)", &N, 1000, 100);
-    crr.setN(N);
+    if(N != crr.getN()) { 
+        crr.setN(N);
+        recompute = true;
+    }
 
     ImGui::PopItemWidth();
 
     crr.setN(std::clamp(crr.getN(), 1, 10000));
 
     ImGui::Spacing();
-    if (ImGui::Button("Calculate", ImVec2(140, 30))) {
-        crr.crrOptionPrice();
-        res = crr.getResult();
-        dt = crr.getDt();
-        u = crr.getU();
-        d = crr.getD();
-        riskNeutral = crr.getRiskNeutral();
-        crr.greeks.estimateGreeks(crr);
+    if (recompute) {
+        if (ImGui::Button("Calculate", ImVec2(140, 30))) {
+            crr.crrOptionPrice();
+            res = crr.getResult();
+            dt = crr.getDt();
+            u = crr.getU();
+            d = crr.getD();
+            riskNeutral = crr.getRiskNeutral();
+            crr.greeks.estimateGreeks(crr);
+            recompute = false;
+        }
     }
-
-
-    // ImGui::SameLine();
-    // if (ImGui::Button("Reinitialiser", ImVec2(140, 30)))
-    // {
-    //    // TODO REINITIALISER
-    // }
 
     ImGui::SeparatorText("Results");
 
@@ -204,6 +224,11 @@ void WindowCRR::drawUI() {
 
     if (ImGui::Button("Load", ImVec2(140, 30))) {
         crr.loadModelJson(filename + ".json", true);
+        res = crr.getResult();
+        u = crr.getU();
+        d = crr.getD();
+        riskNeutral = crr.getRiskNeutral();
+        recompute = false;
     }
     ImGui::SameLine();
     if (ImGui::Button("Save", ImVec2(140, 30))) {
@@ -213,7 +238,7 @@ void WindowCRR::drawUI() {
     ImGui::End();
 }
 
-void WindowCRR::render(double spot, double strike, double priceResult) {
+void WindowCRR::render() {
     glfwInit();
 
     GLFWwindow* window = glfwCreateWindow(800, 600, "Cox-Ross-Rubinstein Model", nullptr, nullptr);

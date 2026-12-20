@@ -22,18 +22,11 @@ We say that a family of real random variables $(W_t)_{t \in \mathbb{R}^+}$ is a 
 \end{itemize}
 \end{definitionbox}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1.1\textwidth]{Images/brownien2D.png}
-    \caption{Simulation of a 2D Brownian motion}
-\end{figure}
-
-\vspace{0.025cm}
-
 \remark A Wiener process is continuous everywhere but differentiable nowhere (almost surely). 
-\remark Le processus de Wiener est continu partout mais dérivable nulle part. It can be compared to a Weierstrass function or a fractal figure.
+\remark The Wiener process is continuous everywhere but differentiable nowhere. It can be compared to a Weierstrass function or a fractal figure.
 
-\vspace{0.025cm}
+
+
 
 Considering the displacement of a particle in a $d$-dimensional space, we can associate the evolution of its position with the Wiener process $W_t : \mathbb{R}^+ \to \mathbb{R}^d$. 
 Due to the nature of Brownian motion, the particle's mean position at time $t$ is $\mathbb{E}[W_t] = 0$, since Brownian motion has no preferred direction.
@@ -50,6 +43,12 @@ It can also be shown that $W_t$ is a special case of a Gaussian stochastic proce
 
 \pagebreak
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Images/brownien2D.png}
+    \caption{Simulation of a 2D Brownian motion}
+\end{figure}
+
 Consider an option in a market. 
 At any given time $t$, its price either rises or falls. 
 The evolution of the option's price can thus be modeled as a random walk. 
@@ -58,7 +57,7 @@ Consequently, studying the random and chaotic nature of the option's price evolu
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=1.1\textwidth]{Images/brownien1D.png}
+    \includegraphics[width=0.9\textwidth]{Images/brownien1D.png}
     \caption{1D Brownian motion simulation}
 \end{figure}
 
@@ -69,9 +68,10 @@ random nature of the functions under study. We will now focus on the calculation
 The integral is itself a random variable and in particular, is a martingale.
 
 
-Consider a Wiener process $W_t$ on an interval $I = [0, T]$ with $T \in \mathbb{R}^+$, and a regular partition of this interval $0=t_0<t_1<...<t_n=T$, where $n \in \mathbb{N}$. Analogous to Riemann integration, the value of the integral can be approximated using partial sums of rectangles with width $t_{i+1}-t_i$ and height $W_t$. The left side of the rectangle must coincide with the value of the integrand at the left endpoint because Brownian motion is a martingale and must not anticipate the future (using the midpoint of each partition segment would yield a Stratonovich integral). \\
-
-\newpage
+Consider a Wiener process $W_t$ on an interval $I = [0, T]$ with $T \in \mathbb{R}^+$, and a regular partition of this interval $0=t_0<t_1<...<t_n=T$, where $n \in \mathbb{N}$. 
+Analogous to Riemann integration, the value of the integral can be approximated using partial sums of rectangles with width $t_{i+1}-t_i$ and height $W_t$. 
+The left side of the rectangle must coincide with the value of the integrand at the left endpoint because Brownian motion is a martingale and must not anticipate the future 
+(using the midpoint of each partition segment would yield a Stratonovich integral). \\
 
 Thus, the Itō integral is defined as the mean-square limit of the Riemann sum evaluated at the left endpoint:
 
@@ -92,12 +92,12 @@ $$I_t = \int_0^t \mu_sds+\int_0^t\sigma_sdW_s \quad\text{ which is equivalent to
 where $W_t$ is a Wiener process, and $\mu\in L^1$ and $\sigma\in L^2$ are deterministic processes. \\
 \remark The Wiener process has zero expectation, so $\mathbb{E}[I_t]=\int_0^t\mu_sds$, and non-zero variance, so $Var[X_t]=\int_0^t\sigma^2dW_s$ \\
 
+\newpage
+
 \begin{definitionbox}[frametitle = {Itō's Lemma}]
 Let $\mu\in L^1$, $\sigma\in L^2$, $I_t$ be an Itō process, and $f(I_t,t)$ be a function of class $\mathcal{C}^2(\mathbb{R \times R^+, R})$; then:
 $$d(f(I_t,t))=\dfrac{\partial f}{\partial t}(I_t,t)dt+\dfrac{\partial f}{\partial x}(I_t,t)dI_t+\frac{1}{2}\dfrac{\partial^2 f}{\partial x^2}(I_t,t)\sigma^2_tdt$$
 \end{definitionbox}
-
-\newpage
 
 We previously compared the evolution of an option in a market to Brownian motion. However, an option price cannot be negative. 
 To address this issue, one can define the \textbf{log-normal process} or \textbf{geometric Brownian motion}:

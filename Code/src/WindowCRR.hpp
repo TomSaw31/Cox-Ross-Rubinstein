@@ -14,10 +14,11 @@ class WindowCRR {
         double d;
         double riskNeutral;
         std::string filename = "../data/save";
+        bool recompute = true;
 
     public:
         WindowCRR();
         WindowCRR(CRR crr);
 
-        void render(double spot, double strike, double priceResult);
+        void render();
 };
